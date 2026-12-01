@@ -1,0 +1,41 @@
+groups:
+  - name: securedev-seguridad
+    rules:
+
+      # Incidente: la aplicación de producción no responde
+      - alert: AppCaida
+        expr: up{job="securedev-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "La aplicacion securedev-app no responde"
+          description: "Prometheus no puede obtener metricas de la app hace mas de 15 segundos."
+
+      # Incidente: intentos de XSS en el último minuto
+      - alert: IntentosXSSDetectados
+        expr: increase(xss_attempts_total[1m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Se detectaron intentos de XSS"
+          description: "Hubo {{ $value | printf \"%.0f\" }} intentos de XSS en el ultimo minuto (neutralizados por el escapado)."
+
+      # Incidente: ataque masivo (más de 20 intentos en 1 minuto)
+      - alert: AtaqueXSSMasivo
+        expr: increase(xss_attempts_total[1m]) > 20
+        labels:
+          severity: critical
+        annotations:
+          summary: "Posible ataque automatizado de XSS"
+          description: "Mas de 20 intentos de XSS en 1 minuto: revisar IP de origen en los logs y bloquearla."
+
+      # Incidente: muchas respuestas de error
+      - alert: TasaAltaDeErrores
+        expr: sum(rate(http_requests_total{status=~"4..|5.."}[1m])) > 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tasa alta de respuestas 4xx/5xx"
+          description: "Mas de 1 error por segundo durante 30 segundos."

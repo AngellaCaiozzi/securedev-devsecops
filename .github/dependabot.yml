@@ -1,0 +1,20 @@
+# Dependabot: revisa las dependencias cada semana y abre un Pull Request
+# automático cuando hay una versión nueva o un parche de seguridad.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "docker"

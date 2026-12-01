@@ -1,0 +1,12 @@
+.git
+.github
+venv
+__pycache__
+reports
+fase1_vulnerable
+fase2_corregida
+monitoring
+scripts
+*.md
+Jenkinsfile
+test_app.py
